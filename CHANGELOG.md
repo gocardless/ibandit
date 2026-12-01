@@ -1,3 +1,8 @@
+
+## 1.38.0 - December 1, 2026
+
+- Update BLZ data - BLZ_20261207
+
 ## 1.37.0 - October 29, 2026
 
 - [Breaking] Call the configured modulus checker's `valid_bank_code?` for US details, as is already done for AU, NZ and CA. US routing numbers the checker does not recognise are now invalid.
