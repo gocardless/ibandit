@@ -212,6 +212,9 @@
 '10110600':
   :check_digit_rule: '17'
   :iban_rule: '000000'
+'10110601':
+  :check_digit_rule: '09'
+  :iban_rule: '000000'
 '10120100':
   :check_digit_rule: '94'
   :iban_rule: '000000'
@@ -537,7 +540,7 @@
   :check_digit_rule: '09'
   :iban_rule: '000000'
 '20030400':
-  :check_digit_rule: C3
+  :check_digit_rule: '09'
   :iban_rule: '000000'
 '20030600':
   :check_digit_rule: '19'
@@ -4518,7 +4521,7 @@
   :check_digit_rule: '09'
   :iban_rule: '000000'
 '50010517':
-  :check_digit_rule: C1
+  :check_digit_rule: '09'
   :iban_rule: '000000'
 '50010700':
   :check_digit_rule: B7
@@ -8159,9 +8162,6 @@
 '69291000':
   :check_digit_rule: '06'
   :iban_rule: '000000'
-'69291099':
-  :check_digit_rule: '06'
-  :iban_rule: '000000'
 '69362032':
   :check_digit_rule: '06'
   :iban_rule: '000000'
@@ -9141,9 +9141,6 @@
   :check_digit_rule: '88'
   :iban_rule: '000000'
 '74061813':
-  :check_digit_rule: '88'
-  :iban_rule: '000000'
-'74061814':
   :check_digit_rule: '88'
   :iban_rule: '000000'
 '74062490':
