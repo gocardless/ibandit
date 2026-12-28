@@ -1,3 +1,7 @@
+## 1.39.0 - December 28, 2026
+
+- Update SE data - add Aion Bank, Banking Circle, Ekobanken, Enity Bank Group, JAK Medlemsbank, Juni Technology, MedMera Bank, Multitude Bank, Northmill, PPRO, Revolut, Steven, Stripe, TF Bank Nordic, Trade Republic, Trustly and Zimpler
+
 ## 1.38.0 - December 1, 2026
 
 - Update BLZ data - BLZ_20261207
