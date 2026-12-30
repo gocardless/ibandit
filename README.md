@@ -300,7 +300,7 @@ iban = Ibandit::IBAN.new(
   country_code: 'FR',
   bank_code: '20041',
   branch_code: '01005',
-  account_number: '0500013M02606',
+  account_number: '0500013M02606', # must include the local check digits (RIB key), here "06"
 )
 iban.iban                     # => "FR1420041010050500013M02606"
 
@@ -383,7 +383,7 @@ iban = Ibandit::IBAN.new(
   country_code: 'MC',
   bank_code: '20041',
   branch_code: '01005',
-  account_number: '0500013M026'
+  account_number: '0500013M02606', # must include the local check digits (RIB key), here "06"
 )
 iban.iban                     # => "MC9320041010050500013M02606"
 
