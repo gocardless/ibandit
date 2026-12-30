@@ -1433,6 +1433,12 @@ describe Ibandit::IBAN do
       end
     end
 
+    context "with a country that has no BBAN format defined" do
+      let(:iban_code) { "MA64011519000001205000534921" }
+
+      it { is_expected.to eq(true) }
+    end
+
     context "with an invalid country_code" do
       let(:iban_code) { "AA82WEST12AAAAAA7654" }
 
@@ -1464,6 +1470,12 @@ describe Ibandit::IBAN do
         iban.valid_bank_code_format?
         expect(iban.errors).to include(bank_code: "format is invalid")
       end
+    end
+
+    context "with a country that has no bank code format defined" do
+      let(:iban_code) { "MA64011519000001205000534921" }
+
+      it { is_expected.to eq(true) }
     end
 
     context "with an invalid country code" do
@@ -1545,6 +1557,12 @@ describe Ibandit::IBAN do
         iban.valid_account_number_format?
         expect(iban.errors).to include(account_number: "format is invalid")
       end
+    end
+
+    context "with a country that has no account number format defined" do
+      let(:iban_code) { "MA64011519000001205000534921" }
+
+      it { is_expected.to eq(true) }
     end
 
     context "with an invalid country code" do
@@ -2597,6 +2615,22 @@ describe Ibandit::IBAN do
     it_behaves_like "a country's IBAN", "YE" do
       let(:valid_iban) { "YE15CBYE0001018861234567891234" }
       let(:invalid_iban) { "YE1CBYE0001018861234567891234" }
+    end
+
+    # Countries whose structure has no format regular expressions defined
+    it_behaves_like "a country's IBAN", "AO" do
+      let(:valid_iban) { "AO06004400006729503010102" }
+      let(:invalid_iban) { "AO07004400006729503010102" }
+    end
+
+    it_behaves_like "a country's IBAN", "MA" do
+      let(:valid_iban) { "MA64 0115 1900 0001 2050 0053 4921" }
+      let(:invalid_iban) { "MA65 0115 1900 0001 2050 0053 4921" }
+    end
+
+    it_behaves_like "a country's IBAN", "SN" do
+      let(:valid_iban) { "SN08 SN01 0015 2000 0485 0000 3035" }
+      let(:invalid_iban) { "SN09 SN01 0015 2000 0485 0000 3035" }
     end
   end
 
