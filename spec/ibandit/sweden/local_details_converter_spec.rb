@@ -208,5 +208,21 @@ describe Ibandit::Sweden::LocalDetailsConverter do
       its([:swift_bank_code]) { is_expected.to eq("950") }
       its([:swift_account_number]) { is_expected.to eq("00099603401258276") }
     end
+
+    context "with a type-2 variant 4 account number" do
+      let(:account_number) { "2150-1234567890" }
+
+      its([:account_number]) { is_expected.to eq("1234567890") }
+      its([:branch_code]) { is_expected.to eq("2150") }
+      its([:swift_bank_code]) { is_expected.to eq("215") }
+      its([:swift_account_number]) { is_expected.to eq("00021501234567890") }
+
+      context "that only has a 9 digit serial number" do
+        let(:account_number) { "2150-123456789" }
+
+        its([:account_number]) { is_expected.to eq("0123456789") }
+        its([:swift_account_number]) { is_expected.to eq("00021500123456789") }
+      end
+    end
   end
 end

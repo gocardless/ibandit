@@ -260,5 +260,18 @@ describe Ibandit::Sweden::Validator do
 
       it { is_expected.to eq(true) }
     end
+
+    context "with a type-2 variant 4 account number" do
+      let(:bank_code) { "215" }
+      let(:account_number) { "00021501234567890" }
+
+      it { is_expected.to eq(true) }
+
+      context "that has a 7 digit serial number" do
+        let(:account_number) { "00000021501234567" }
+
+        it { is_expected.to eq(false) }
+      end
+    end
   end
 end

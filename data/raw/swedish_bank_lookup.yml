@@ -50,6 +50,70 @@
   :zerofill_serial_number: false
   :include_clearing_code: true
   :validation_scheme: '1.1'
+- :range: [2110, 2119]
+  :bank: Juni Technology AB
+  :bank_code: 211
+  :clearing_code_length: 4
+  :serial_number_length: 7
+  :zerofill_serial_number: false
+  :include_clearing_code: true
+  :validation_scheme: '1.2'
+- :range: [2120, 2129]
+  :bank: Steven AB
+  :bank_code: 212
+  :clearing_code_length: 4
+  :serial_number_length: 7
+  :zerofill_serial_number: false
+  :include_clearing_code: true
+  :validation_scheme: '1.1'
+- :range: [2130, 2139]
+  :bank: Zimpler AB
+  :bank_code: 213
+  :clearing_code_length: 4
+  :serial_number_length: 7
+  :zerofill_serial_number: false
+  :include_clearing_code: true
+  :validation_scheme: '1.1'
+- :range: [2140, 2149]
+  :bank: Trustly Group AB
+  :bank_code: 214
+  :clearing_code_length: 4
+  :serial_number_length: 7
+  :zerofill_serial_number: false
+  :include_clearing_code: true
+  :validation_scheme: '1.2'
+- :range: [2150, 2159]
+  :bank: Revolut Bank UAB
+  :bank_code: 215
+  :clearing_code_length: 4
+  :serial_number_length: 10
+  :zerofill_serial_number: true
+  :include_clearing_code: true
+  :validation_scheme: '2.4'
+- :range: [2160, 2169]
+  :bank: Trade Republic Bank
+  :bank_code: 216
+  :clearing_code_length: 4
+  :serial_number_length: 10
+  :zerofill_serial_number: true
+  :include_clearing_code: true
+  :validation_scheme: '2.4'
+- :range: [2170, 2179]
+  :bank: PPRO Payment Services SA
+  :bank_code: 217
+  :clearing_code_length: 4
+  :serial_number_length: 7
+  :zerofill_serial_number: false
+  :include_clearing_code: true
+  :validation_scheme: '1.1'
+- :range: [2180, 2189]
+  :bank: Stripe
+  :bank_code: 218
+  :clearing_code_length: 4
+  :serial_number_length: 7
+  :zerofill_serial_number: false
+  :include_clearing_code: true
+  :validation_scheme: '1.1'
 - :range: [2300, 2399]
   :bank: Ålandsbanken Sverige AB
   :bank_code: 230
@@ -192,6 +256,14 @@
 - :range: [9060, 9069]
   :bank: Länsförsäkringar Bank
   :bank_code: 902
+  :clearing_code_length: 4
+  :serial_number_length: 7
+  :zerofill_serial_number: false
+  :include_clearing_code: true
+  :validation_scheme: '1.1'
+- :range: [9070, 9079]
+  :bank: Multitude Bank plc
+  :bank_code: 907
   :clearing_code_length: 4
   :serial_number_length: 7
   :zerofill_serial_number: false
@@ -373,6 +445,14 @@
   :zerofill_serial_number: false
   :include_clearing_code: false
   :validation_scheme: '2.1'
+- :range: [9580, 9589]
+  :bank: Aion Bank
+  :bank_code: 958
+  :clearing_code_length: 4
+  :serial_number_length: 7
+  :zerofill_serial_number: false
+  :include_clearing_code: true
+  :validation_scheme: '1.1'
 - :range: [9590, 9599]
   :bank: Erik Penser AB
   :bank_code: 959
@@ -381,6 +461,14 @@
   :zerofill_serial_number: false
   :include_clearing_code: true
   :validation_scheme: '1.2'
+- :range: [9600, 9609]
+  :bank: Banking Circle
+  :bank_code: 960
+  :clearing_code_length: 4
+  :serial_number_length: 10
+  :zerofill_serial_number: true
+  :include_clearing_code: true
+  :validation_scheme: '2.4'
 - :range: [9630, 9639]
   :bank: "Lån & Spar Bank"
   :bank_code: 963
@@ -397,9 +485,49 @@
   :zerofill_serial_number: false
   :include_clearing_code: true
   :validation_scheme: '1.2'
+- :range: [9650, 9659]
+  :bank: MedMera Bank AB
+  :bank_code: 965
+  :clearing_code_length: 4
+  :serial_number_length: 7
+  :zerofill_serial_number: false
+  :include_clearing_code: true
+  :validation_scheme: '1.2'
 - :range: [9660, 9669]
   :bank: Amfa Bank
   :bank_code: 966
+  :clearing_code_length: 4
+  :serial_number_length: 7
+  :zerofill_serial_number: false
+  :include_clearing_code: true
+  :validation_scheme: '1.2'
+- :range: [9670, 9679]
+  :bank: JAK Medlemsbank
+  :bank_code: 967
+  :clearing_code_length: 4
+  :serial_number_length: 7
+  :zerofill_serial_number: false
+  :include_clearing_code: true
+  :validation_scheme: '1.2'
+- :range: [9680, 9689]
+  :bank: Enity Bank Group
+  :bank_code: 968
+  :clearing_code_length: 4
+  :serial_number_length: 7
+  :zerofill_serial_number: false
+  :include_clearing_code: true
+  :validation_scheme: '1.1'
+- :range: [9700, 9709]
+  :bank: Ekobanken
+  :bank_code: 970
+  :clearing_code_length: 4
+  :serial_number_length: 7
+  :zerofill_serial_number: false
+  :include_clearing_code: true
+  :validation_scheme: '1.2'
+- :range: [9750, 9759]
+  :bank: Northmill AB
+  :bank_code: 975
   :clearing_code_length: 4
   :serial_number_length: 7
   :zerofill_serial_number: false
@@ -413,6 +541,14 @@
   :zerofill_serial_number: true
   :include_clearing_code: false
   :validation_scheme: '1.1'
+- :range: [9800, 9809]
+  :bank: TF Bank Nordic AB
+  :bank_code: 980
+  :clearing_code_length: 4
+  :serial_number_length: 7
+  :zerofill_serial_number: false
+  :include_clearing_code: true
+  :validation_scheme: '1.2'
 - :range: [9880, 9889]
   :bank: Riksgälden
   :bank_code: 988
