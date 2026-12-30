@@ -5,6 +5,7 @@ sl:
     invalid_length: "Dolžina se ne ujema z opredelitvijo za kodo SWIFT (pričakovani znaki: %{expected_length}, prejeti znaki: %{length})"
     is_required: "je obvezno"
     wrong_length: "je napačne dolžine (biti mora %{expected} znakov)"
+    wrong_nz_account_number_length: "je napačne dolžine (biti mora 7 števk, ki jim sledi pripona z 1 do 3 števkami, pred njimi pa kodi banke in podružnice, če nista navedeni ločeno)"
     not_used_in_country: "se ne uporablja v %{country_code}"
     non_alphanumeric_characters: "Najdeni ne-alfanumerični znaki: %{characters}"
     invalid_format: "Nepričakovana oblika zapisa %{country_code} v IBAN."

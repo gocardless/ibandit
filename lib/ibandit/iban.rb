@@ -206,8 +206,14 @@ module Ibandit
                                          swift_account_number.length)
 
       @errors[:account_number] =
-        Ibandit.translate(:wrong_length,
-                          expected: structure[:account_number_length])
+        if country_code == "NZ"
+          # `account_number` only exposes the 7 digit body for NZ, so the
+          # generic "should be 10 characters" message would be confusing.
+          Ibandit.translate(:wrong_nz_account_number_length)
+        else
+          Ibandit.translate(:wrong_length,
+                            expected: structure[:account_number_length])
+        end
       false
     end
 
