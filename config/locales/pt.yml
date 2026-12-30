@@ -5,7 +5,7 @@ pt:
     invalid_length: "O comprimento não corresponde à especificação do código SWIFT (%{expected_length} caracteres esperados, %{length} recebidos)"
     is_required: "é obrigatório"
     wrong_length: "não tem o comprimento correto (deve ter %{expected} caracteres)"
-    wrong_nz_account_number_length: "não tem o comprimento correto (deve ter 7 dígitos seguidos de um sufixo de 1 a 3 dígitos)"
+    wrong_nz_account_number_length: "não tem o comprimento correto (deve ter 7 dígitos seguidos de um sufixo de 1 a 3 dígitos, precedidos dos códigos do banco e da agência se não forem fornecidos separadamente)"
     not_used_in_country: "não é utilizado no %{country_code}"
     non_alphanumeric_characters: "Caracteres não alfanuméricos encontrados: %{characters}"
     invalid_format: "Formato inesperado para um IBAN %{country_code}."

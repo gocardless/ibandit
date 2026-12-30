@@ -5,7 +5,7 @@ da:
     invalid_length: "Længden modsvarer ikke SWIFT-specifikation (forventede %{expected_length} tegn, modtog %{length})"
     is_required: "er påkrævet"
     wrong_length: "har forkert længde (skulle være %{expected} tegn)"
-    wrong_nz_account_number_length: "har forkert længde (skal være 7 cifre efterfulgt af et suffiks på 1 til 3 cifre)"
+    wrong_nz_account_number_length: "har forkert længde (skal være 7 cifre efterfulgt af et suffiks på 1 til 3 cifre, med bank- og filialkoden foran, hvis de ikke er angivet separat)"
     not_used_in_country: "benyttes ikke i %{country_code}"
     non_alphanumeric_characters: "Ikke-alfanumeriske tegn registreret: %{characters}"
     invalid_format: "Uventet format for en IBAN fra %{country_code}."
