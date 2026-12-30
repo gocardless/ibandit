@@ -1439,6 +1439,22 @@ describe Ibandit::IBAN do
       it { is_expected.to eq(true) }
     end
 
+    context "with local details for a country without a BBAN format" do
+      let(:arg) do
+        {
+          country_code: "MA",
+          bank_code: "011",
+          branch_code: "000",
+          account_number: "[PHONE_REDACTED]",
+        }
+      end
+
+      it "returns false and records a format error when there is no BBAN" do
+        expect(subject).to be(false)
+        expect(iban.errors).to include(:format)
+      end
+    end
+
     context "with an invalid country_code" do
       let(:iban_code) { "AA82WEST12AAAAAA7654" }
 
@@ -1670,6 +1686,27 @@ describe Ibandit::IBAN do
         it "sets the errors on the IBAN" do
           expect(iban.errors).to include(account_number: "did not pass modulus check")
         end
+      end
+    end
+
+    context "with a modulus checker defined and a truncated IBAN without a BBAN format" do
+      let(:iban_code) { "MA6401151900" }
+
+      before do
+        Ibandit.modulus_checker = double(
+          valid_bank_code?: true,
+          valid_branch_code?: true,
+          valid_account_number?: true,
+        )
+      end
+
+      after { Ibandit.modulus_checker = nil }
+
+      it "does not invoke the modulus checker" do
+        expect(Ibandit.modulus_checker).to_not receive(:valid_bank_code?)
+        expect(Ibandit.modulus_checker).to_not receive(:valid_branch_code?)
+        expect(Ibandit.modulus_checker).to_not receive(:valid_account_number?)
+        iban.valid_local_modulus_check?
       end
     end
 
