@@ -1,6 +1,7 @@
 ## 1.40.0 - December 30, 2026
 
 - Use an NZ-specific message for wrong-length account numbers, describing the 7 digit account number and 1 to 3 digit suffix rather than a 10 character length
+- Accept IBANs for countries without format definitions (e.g. MA, SN, AO), validating them on length and check digits. These were previously always invalid.
 
 ## 1.39.0 - December 28, 2026
 
