@@ -1433,6 +1433,28 @@ describe Ibandit::IBAN do
       end
     end
 
+    context "with a country that has no BBAN format defined" do
+      let(:iban_code) { "MA64011519000001205000534921" }
+
+      it { is_expected.to eq(true) }
+    end
+
+    context "with local details for a country without a BBAN format" do
+      let(:arg) do
+        {
+          country_code: "MA",
+          bank_code: "011",
+          branch_code: "000",
+          account_number: "01205000534",
+        }
+      end
+
+      it "returns false and records a format error when there is no BBAN" do
+        expect(subject).to be(false)
+        expect(iban.errors).to include(:format)
+      end
+    end
+
     context "with an invalid country_code" do
       let(:iban_code) { "AA82WEST12AAAAAA7654" }
 
@@ -1464,6 +1486,12 @@ describe Ibandit::IBAN do
         iban.valid_bank_code_format?
         expect(iban.errors).to include(bank_code: "format is invalid")
       end
+    end
+
+    context "with a country that has no bank code format defined" do
+      let(:iban_code) { "MA64011519000001205000534921" }
+
+      it { is_expected.to eq(true) }
     end
 
     context "with an invalid country code" do
@@ -1545,6 +1573,12 @@ describe Ibandit::IBAN do
         iban.valid_account_number_format?
         expect(iban.errors).to include(account_number: "format is invalid")
       end
+    end
+
+    context "with a country that has no account number format defined" do
+      let(:iban_code) { "MA64011519000001205000534921" }
+
+      it { is_expected.to eq(true) }
     end
 
     context "with an invalid country code" do
@@ -1652,6 +1686,18 @@ describe Ibandit::IBAN do
         it "sets the errors on the IBAN" do
           expect(iban.errors).to include(account_number: "did not pass modulus check")
         end
+      end
+    end
+
+    context "with a modulus checker defined and a truncated IBAN without a BBAN format" do
+      let(:iban_code) { "MA6401151900" }
+
+      before { Ibandit.modulus_checker = double }
+
+      after { Ibandit.modulus_checker = nil }
+
+      it "does not invoke the modulus checker" do
+        expect(iban.valid_local_modulus_check?).to be_nil
       end
     end
 
@@ -2597,6 +2643,22 @@ describe Ibandit::IBAN do
     it_behaves_like "a country's IBAN", "YE" do
       let(:valid_iban) { "YE15CBYE0001018861234567891234" }
       let(:invalid_iban) { "YE1CBYE0001018861234567891234" }
+    end
+
+    # Countries whose structure has no format regular expressions defined
+    it_behaves_like "a country's IBAN", "AO" do
+      let(:valid_iban) { "AO06004400006729503010102" }
+      let(:invalid_iban) { "AO07004400006729503010102" }
+    end
+
+    it_behaves_like "a country's IBAN", "MA" do
+      let(:valid_iban) { "MA64 0115 1900 0001 2050 0053 4921" }
+      let(:invalid_iban) { "MA65 0115 1900 0001 2050 0053 4921" }
+    end
+
+    it_behaves_like "a country's IBAN", "SN" do
+      let(:valid_iban) { "SN08 SN01 0015 2000 0485 0000 3035" }
+      let(:invalid_iban) { "SN09 SN01 0015 2000 0485 0000 3035" }
     end
   end
 

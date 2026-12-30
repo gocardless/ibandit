@@ -232,7 +232,8 @@ module Ibandit
 
     def valid_format?
       return unless valid_country_code?
-      return unless structure[:bban_format]
+      return unless structure[:total_length]
+      return true if bban && !structure[:bban_format]
 
       if bban&.match?(entire_string_regex(structure[:bban_format]))
         true
@@ -248,6 +249,7 @@ module Ibandit
       if structure[:bank_code_length].is_a?(Integer) && structure[:bank_code_length].zero?
         return true
       end
+      return true unless structure[:bank_code_format]
 
       if swift_bank_code&.match?(
         entire_string_regex(structure[:bank_code_format]),
@@ -275,6 +277,7 @@ module Ibandit
 
     def valid_account_number_format?
       return unless valid_account_number_length?
+      return true unless structure[:account_number_format]
 
       if swift_account_number&.match?(
         entire_string_regex(structure[:account_number_format]),
@@ -287,7 +290,7 @@ module Ibandit
     end
 
     def valid_local_modulus_check?
-      return unless valid_format?
+      return unless valid_length? && valid_format?
       return true unless Ibandit.modulus_checker
 
       valid_modulus_check_bank_code? &&
