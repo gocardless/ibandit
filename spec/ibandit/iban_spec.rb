@@ -1445,7 +1445,7 @@ describe Ibandit::IBAN do
           country_code: "MA",
           bank_code: "011",
           branch_code: "000",
-          account_number: "[PHONE_REDACTED]",
+          account_number: "01205000534",
         }
       end
 
@@ -1692,21 +1692,12 @@ describe Ibandit::IBAN do
     context "with a modulus checker defined and a truncated IBAN without a BBAN format" do
       let(:iban_code) { "MA6401151900" }
 
-      before do
-        Ibandit.modulus_checker = double(
-          valid_bank_code?: true,
-          valid_branch_code?: true,
-          valid_account_number?: true,
-        )
-      end
+      before { Ibandit.modulus_checker = double }
 
       after { Ibandit.modulus_checker = nil }
 
       it "does not invoke the modulus checker" do
-        expect(Ibandit.modulus_checker).to_not receive(:valid_bank_code?)
-        expect(Ibandit.modulus_checker).to_not receive(:valid_branch_code?)
-        expect(Ibandit.modulus_checker).to_not receive(:valid_account_number?)
-        iban.valid_local_modulus_check?
+        expect(iban.valid_local_modulus_check?).to be_nil
       end
     end
 
