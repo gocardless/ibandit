@@ -1,3 +1,7 @@
+## 1.40.0 - December 30, 2026
+
+- Use an NZ-specific message for wrong-length account numbers, describing the 7 digit account number and 1 to 3 digit suffix rather than a 10 character length
+
 ## 1.39.0 - December 28, 2026
 
 - Update SE data - add Aion Bank, Banking Circle, Ekobanken, Enity Bank Group, JAK Medlemsbank, Juni Technology, MedMera Bank, Multitude Bank, Northmill, PPRO, Revolut, Steven, Stripe, TF Bank Nordic, Trade Republic, Trustly and Zimpler
