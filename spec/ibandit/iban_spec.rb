@@ -792,6 +792,30 @@ describe Ibandit::IBAN do
         end
       end
 
+      context "with a missing account number suffix" do
+        let(:account_number) { "3333333" }
+
+        it "is invalid and mentions the suffix in the error" do
+          expect(subject.valid?).to eq(false)
+          expect(subject.errors).to eq(
+            account_number: "is the wrong length " \
+                            "(should be 7 digits followed by a 1 to 3 digit suffix)",
+          )
+        end
+      end
+
+      context "with a 4 digit account number suffix" do
+        let(:account_number) { "3333333-0044" }
+
+        it "is invalid and mentions the suffix in the error" do
+          expect(subject.valid?).to eq(false)
+          expect(subject.errors).to eq(
+            account_number: "is the wrong length " \
+                            "(should be 7 digits followed by a 1 to 3 digit suffix)",
+          )
+        end
+      end
+
       context "with a 2 digit account number suffix" do
         let(:account_number) { "3333333-44" }
 
@@ -876,7 +900,8 @@ describe Ibandit::IBAN do
         it "is invalid and has the correct errors" do
           expect(subject.valid?).to eq(false)
           expect(subject.errors).to eq(
-            account_number: "is the wrong length (should be 10 characters)",
+            account_number: "is the wrong length " \
+                            "(should be 7 digits followed by a 1 to 3 digit suffix)",
           )
         end
       end
@@ -908,8 +933,10 @@ describe Ibandit::IBAN do
 
       it "is invalid and has the correct errors" do
         expect(subject.valid?).to eq(false)
-        expect(subject.errors).
-          to eq(account_number: "is the wrong length (should be 10 characters)")
+        expect(subject.errors).to eq(
+          account_number: "is the wrong length " \
+                          "(should be 7 digits followed by a 1 to 3 digit suffix)",
+        )
       end
     end
 

@@ -5,6 +5,7 @@ de:
     invalid_length: "Länge entspricht nicht der SWIFT-Spezifikation (%{expected_length} Zeichen erwartet, %{length} angegeben)"
     is_required: "ist erforderlich"
     wrong_length: "hat nicht die richtige Länge (sollte %{expected} Zeichen haben)"
+    wrong_nz_account_number_length: "hat nicht die richtige Länge (muss aus 7 Ziffern gefolgt von einem Suffix mit 1 bis 3 Ziffern bestehen)"
     not_used_in_country: "wird nicht für %{country_code} verwendet"
     non_alphanumeric_characters: "Nicht-alphanumerischen Zeichen gefunden: %{characters}"
     invalid_format: "Unerwartetes Format für eine %{country_code}-IBAN."

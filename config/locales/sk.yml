@@ -5,6 +5,7 @@ sk:
     invalid_length: "Dĺžka nezodpovedá špecifikácii SWIFT (očakávaných %{expected_length} znakov, zadaných %{length})"
     is_required: "je povinné"
     wrong_length: "má nesprávnu dĺžku (má byť %{expected} znakov)"
+    wrong_nz_account_number_length: "má nesprávnu dĺžku (má mať 7 číslic nasledovaných príponou s 1 až 3 číslicami)"
     not_used_in_country: "nie je používaný v %{country_code}"
     non_alphanumeric_characters: "Nealfanumerické znaky nájdené: %{characters}"
     invalid_format: "Neočakávaný formát pre %{country_code} IBAN."
