@@ -244,6 +244,24 @@ describe Ibandit::LocalDetailsCleaner do
       end
     end
 
+    context "with the prefix and account number split by a hyphen" do
+      let(:account_number) { "19-2000145399" }
+
+      its([:account_number]) { is_expected.to eq("0000192000145399") }
+
+      context "which both need zero-padding" do
+        let(:account_number) { "34534-177653621" }
+
+        its([:account_number]) { is_expected.to eq("0345340177653621") }
+      end
+    end
+
+    context "with the full account number hyphenated in groups" do
+      let(:account_number) { "0000-1920-0014-5399" }
+
+      its([:account_number]) { is_expected.to eq("0000192000145399") }
+    end
+
     context "without a bank code" do
       let(:bank_code) { nil }
 
@@ -1249,6 +1267,24 @@ describe Ibandit::LocalDetailsCleaner do
 
         its([:account_number]) { is_expected.to eq("0000198742637541") }
       end
+    end
+
+    context "with the prefix and account number split by a hyphen" do
+      let(:account_number) { "19-8742637541" }
+
+      its([:account_number]) { is_expected.to eq("0000198742637541") }
+
+      context "which both need zero-padding" do
+        let(:account_number) { "19-123457" }
+
+        its([:account_number]) { is_expected.to eq("0000190000123457") }
+      end
+    end
+
+    context "with the full account number hyphenated in groups" do
+      let(:account_number) { "0000-1987-4263-7541" }
+
+      its([:account_number]) { is_expected.to eq("0000198742637541") }
     end
 
     context "without a bank code" do
