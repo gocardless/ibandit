@@ -151,13 +151,16 @@ module Ibandit
     def self.clean_cz_details(local_details)
       #   The SWIFT definition of a Czech IBAN includes both the account
       #   number prefix and the account number. This method therefore supports
-      #   passing those fields concatenated.
+      #   passing those fields concatenated, or as a single traditional-format
+      #   string split by a '-', where each part is zero-padded on its own.
       account_number =
         if local_details.include?(:account_number_prefix)
           [
             local_details[:account_number_prefix].rjust(6, "0"),
             local_details[:account_number].rjust(10, "0"),
           ].join
+        elsif (parts = local_details[:account_number].match(/\A(\d{1,6})-(\d{1,10})\z/))
+          [parts[1].rjust(6, "0"), parts[2].rjust(10, "0")].join
         else
           local_details[:account_number].tr("-", "").rjust(16, "0")
         end
